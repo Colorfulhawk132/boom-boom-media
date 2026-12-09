@@ -1,5 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Boom Boom Clips - Connected</title>
-<style>body{font-family:system-ui,sans-serif;max-width:600px;margin:60px auto;padding:0 16px;text-align:center;line-height:1.6}</style></head>
-<body><h1>You're connected</h1><p>You can close this tab and go back to Boom Boom Clips.</p></body></html>
+<style>body{font-family:system-ui,sans-serif;max-width:600px;margin:60px auto;padding:0 16px;text-align:center;line-height:1.6}
+code{display:block;word-break:break-all;background:#f1f1f6;padding:12px;border-radius:8px;margin:12px 0;user-select:all}</style></head>
+<body><h1>You're connected</h1>
+<p id="msg">You can close this tab and go back to Boom Boom Clips.</p>
+<script>
+var c = new URLSearchParams(location.search).get('code');
+if (c) {
+  document.getElementById('msg').textContent = 'Copy this code and paste it into the Boom Boom Clips window:';
+  var el = document.createElement('code'); el.textContent = c; document.body.appendChild(el);
+}
+</script></body></html>
